@@ -177,8 +177,8 @@ async fn health() -> impl Responder {
 async fn main() -> Result<(), Box<dyn Error>> {
     env_logger::init();
 
-    let detection_model_url = "https://ocrs-models.s3-accelerate.amazonaws.com/text-detection.rten";
-    let rec_model_url = "https://ocrs-models.s3-accelerate.amazonaws.com/text-recognition.rten";
+    let detection_model_url = "https://ocrs-models.s3-accelerate.amazonaws.com/text-detection.onnx";
+    let rec_model_url = "https://ocrs-models.s3-accelerate.amazonaws.com/text-recognition.onnx";
 
     let detection_model_bytes = download_model(detection_model_url).await?;
     let rec_model_bytes = download_model(rec_model_url).await?;
